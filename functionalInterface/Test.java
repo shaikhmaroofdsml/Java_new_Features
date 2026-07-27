@@ -1,6 +1,7 @@
 package java_8.functionalInterface;
 
-import java.util.function.BiPredicate;
+import java.util.ArrayList;
+import java.util.function.BiFunction;
 
 public class Test {
 
@@ -180,7 +181,12 @@ public class Test {
 //		BiPredicate<String, String> login = 
 //				(username, password) -> username.equals("admin")&& password.equals("admin@123");
 //		System.out.println(login.test("admin", "admin@123"));
-				
+			
+		
+//		BiPredicate Chaining::
+		
+//		and() ::
+		
 //		BiPredicate<Integer, Integer> p1 =
 //		        (a, b) -> a > b;
 //
@@ -190,16 +196,22 @@ public class Test {
 //		System.out.println(p1.and(p2).test(20, 10));
 		
 		
+//		Or() ::
 		
-		BiPredicate<Integer, Integer> p1 =
-		        (a, b) -> a > b;
-
-		BiPredicate<Integer, Integer> p2 =
-		        (a, b) -> a == b;
-
-		System.out.println(
-		        p1.or(p2).test(10, 10)
-		);
+//		BiPredicate<Integer, Integer> p1 = (a, b) -> a > b;
+//
+//		BiPredicate<Integer, Integer> p2 =(a, b) -> a == b;
+//		        
+//		System.out.println( p1.or(p2).test(10, 10));
+		
+		
+		
+//		Negate() ::
+//		BiPredicate<Integer, Integer> p = (a, b) -> a > b;
+//
+//		System.out.println( p.negate().test(20, 10));
+		
+		
 		
 		
 		
@@ -258,6 +270,58 @@ public class Test {
 //			System.out.println("student grade :: " + f4.apply(s1) );
 //			
 //		}
+		
+		
+//		BiFunction :: take two arguments and return result.
+		
+		
+//		Add two numbers.
+		
+//		BiFunction<Integer,Integer,Integer> add=(a,b)-> a+b;
+//		System.out.println(add.apply(10, 20));
+		
+//		Concatenate String ::
+		
+//		BiFunction<String, String, String> fullname = 
+//				(first,last)->first + " " + last;
+//				
+//		System.out.print(fullname.apply("shaikh", "Maroof" ));
+		
+		
+//		Calculate Area ::
+		
+//		BiFunction<Integer, Integer, Integer> area = 
+//		(L,W)->L * W;	
+//		System.out.print(area.apply(20, 10));
+		
+		
+		ArrayList<Employee> al = new ArrayList<Employee>();
+		BiFunction<Integer, String, Employee> f =
+		        (eno, name) -> new Employee(eno, name);
+				al.add(f.apply(100, "shaikh"));
+				al.add(f.apply(95, "ravi"));
+				
+		for(Employee e: al) 
+		{
+			System.out.println("Employee Number ::" + e.eno);
+			System.out.println("Employee Name ::" + e.name);
+			
+		}
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
 	
 //		Consumer :: Take input does't return any output.                   ###########################################################################
 		

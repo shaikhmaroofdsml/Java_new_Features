@@ -14,6 +14,11 @@ public class Employee {
 		this.salary = salary;
 	}
 
+	Employee(int eno, String name) {
+        this.eno = eno;
+        this.name = name;
+    }
+
 
 	@Override
 	public String toString() {
