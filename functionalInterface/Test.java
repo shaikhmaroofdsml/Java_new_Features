@@ -1,7 +1,6 @@
 package java_8.functionalInterface;
 
-import java.util.ArrayList;
-import java.util.function.BiFunction;
+import java.util.function.BiConsumer;
 
 public class Test {
 
@@ -295,19 +294,19 @@ public class Test {
 //		System.out.print(area.apply(20, 10));
 		
 		
-		ArrayList<Employee> al = new ArrayList<Employee>();
-		BiFunction<Integer, String, Employee> f =
-		        (eno, name) -> new Employee(eno, name);
-				al.add(f.apply(100, "shaikh"));
-				al.add(f.apply(95, "ravi"));
-				
-		for(Employee e: al) 
-		{
-			System.out.println("Employee Number ::" + e.eno);
-			System.out.println("Employee Name ::" + e.name);
-			
-		}
-		
+//		ArrayList<Employee> al = new ArrayList<Employee>();
+//		BiFunction<Integer, String, Employee> f =
+//		        (eno, name) -> new Employee(eno, name);
+//				al.add(f.apply(100, "shaikh"));
+//				al.add(f.apply(95, "ravi"));
+//				
+//		for(Employee e: al) 
+//		{
+//			System.out.println("Employee Number ::" + e.eno);
+//			System.out.println("Employee Name ::" + e.name);
+//			
+//		}
+//		
 		
 		
 		
@@ -336,6 +335,49 @@ public class Test {
 //		
 //		// COnsumer Chaining
 //		c1.andThen(c2).accept(" " + "java"+" ");
+		
+//		BiFunction :: It accepts two input arguments and does not return any result.
+		
+		// Example :: Print two values.
+		
+//		BiConsumer<Integer, String> bc = (id,name)-> 
+//					System.out.println(id +" "+ name);
+//					
+//		bc.accept(101, "Shaikh");
+		
+		
+		// Calculate and print sum.
+		
+//		BiConsumer<Integer, Integer> bc1 = (a,b)->
+//					System.out.println("sum = "+ (a+b));// printing the sum not returning.
+//					
+//					bc1.accept(10, 20);
+					
+		// .andThen() ::
+		
+//		BiConsumer<String, String> bc1 = (f,l)->
+//		System.out.println(f + " " + l);// printing the sum not returning.
+//		
+//		BiConsumer<String, String> bc2 = (f,l)->
+//		System.out.println("Length = "+(f.length() + l.length()));
+//		
+//		bc1.andThen(bc2).accept("shaikh", "m");
+					
+	
+		// Real Time Example with Employee class .
+		Employee emp = new Employee(100,"shaikh");
+		
+		BiConsumer<Employee, Double> incrementSalary = (e,bonus)-> {
+						System.out.println("Employee : "+ e.name);
+						System.out.println("Employee : "+ bonus);
+		};
+		incrementSalary.accept(emp, 500000.00);
+		
+		
+		
+		
+		
+		
 		
 		
 //		SUPPLIER :: A Supplier<T> does not take any input but returns a value.    ###########################################################################
@@ -371,7 +413,7 @@ public class Test {
 		
 		
 		
-		
+//		 There will be no BiSupplier because  Supplier<T> does not take any input but returns a value.
 	}
 }
 
